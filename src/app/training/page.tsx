@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { JsonLd, webPage, breadcrumbs, ORG_ID } from "@/lib/schema";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cyber-awareness, GRC & Data Protection Training (LMS) | Mtandao Associates",
@@ -44,6 +46,37 @@ const courses = [
 export default function TrainingPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          webPage(
+            "/training",
+            "Cyber-awareness, GRC & Data Protection Training (LMS)",
+            "Cyber-awareness, cybersecurity, GRC compliance, data protection and AI automation training for staff and students, in person and online on the Mtandao Institute LMS.",
+          ),
+          {
+            "@type": "Service",
+            "@id": `${SITE_URL}/training#service`,
+            name: "Cybersecurity and compliance training",
+            serviceType: "Training",
+            url: `${SITE_URL}/training`,
+            image: `${SITE_URL}/training/awareness-training.png`,
+            provider: { "@id": ORG_ID },
+            areaServed: { "@type": "Country", name: "Kenya" },
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Training courses",
+              itemListElement: courses.map((c) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: c.title, description: c.desc, provider: { "@id": ORG_ID } },
+              })),
+            },
+          },
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Training", path: "/training" },
+          ]),
+        ]}
+      />
       <Header />
 
       <section className="max-w-4xl mx-auto px-6 pt-16 pb-24">

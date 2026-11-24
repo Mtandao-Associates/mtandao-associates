@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { JsonLd, webPage, breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | Mtandao Associates",
@@ -81,6 +82,18 @@ const sections = [
 export default function TermsPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          {
+            ...webPage("/terms", "Terms and Conditions", "The terms that apply when you use the Mtandao Associates website or contact us."),
+            dateModified: "2026-10-23",
+          },
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Terms and Conditions", path: "/terms" },
+          ]),
+        ]}
+      />
       <Header />
 
       <article className="max-w-3xl mx-auto px-6 pt-16 pb-24">

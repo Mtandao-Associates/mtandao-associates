@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { services } from "@/data/services";
+import { JsonLd, webPage, breadcrumbs, serviceNode } from "@/lib/schema";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -32,6 +33,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <main>
+      <JsonLd
+        data={[
+          { ...webPage(`/services/${service.slug}`, service.title, service.summary), mainEntity: { "@id": serviceNode(service)["@id"] } },
+          serviceNode(service),
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]),
+        ]}
+      />
       <Header />
 
       <article className="max-w-3xl mx-auto px-6 pt-16 pb-20">

@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import Splash from "@/components/Splash";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { SITE_URL } from "@/lib/site";
+import { JsonLd, organization, website } from "@/lib/schema";
 import "./globals.css";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: startupScript }} />
+        <JsonLd data={[organization, website]} />
       </head>
       <body className="bg-graphite text-ink font-body">
         <Splash />

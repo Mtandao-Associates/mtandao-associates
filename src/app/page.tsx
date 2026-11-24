@@ -8,6 +8,8 @@ import Process from "@/components/Process";
 import Stats from "@/components/Stats";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { services } from "@/data/services";
+import { JsonLd, webPage, serviceNode, ORG_ID } from "@/lib/schema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -16,6 +18,20 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
+      <JsonLd
+        data={[
+          webPage(
+            "/",
+            "Mtandao Associates | Firewall, Endpoint Security and Compliance in Kenya",
+            "Mtandao Associates installs and supports WatchGuard firewalls, endpoint protection, systems audits and AML tooling for SACCOs, banks and businesses in Kenya.",
+          ),
+          {
+            "@type": "OfferCatalog",
+            name: "Mtandao Associates services",
+            itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: serviceNode(s), seller: { "@id": ORG_ID } })),
+          },
+        ]}
+      />
       <Header />
       <ImageSlider />
       <About />

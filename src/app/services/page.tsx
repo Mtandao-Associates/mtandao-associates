@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { services } from "@/data/services";
+import { JsonLd, webPage, breadcrumbs, serviceNode } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Services: WatchGuard Firewall, Panda EDR, Systems Audit & GRC | Mtandao Associates",
@@ -15,6 +16,26 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          {
+            ...webPage(
+              "/services",
+              "Services: WatchGuard Firewall, Panda EDR, Systems Audit & GRC",
+              "WatchGuard firewalls, Panda EDR and antivirus, systems audits, data protection and GRC compliance, email security, backup and managed ICT services in Kenya.",
+              "CollectionPage",
+            ),
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: serviceNode(s) })),
+            },
+          },
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ]}
+      />
       <Header />
 
       <section className="max-w-4xl mx-auto px-6 pt-16 pb-24">
