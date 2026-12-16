@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { services } from "@/data/services";
+import { services, isProductShot } from "@/data/services";
 import { JsonLd, webPage, breadcrumbs, serviceNode } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -53,14 +53,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <h1 className="font-display text-4xl mt-6 mb-8">{service.title}</h1>
 
-        <div className="relative aspect-[16/9] mb-10 overflow-hidden rounded-sm border border-line/10">
+        <div className={`relative aspect-[16/9] mb-10 overflow-hidden rounded-sm border border-line/10 ${isProductShot(service.image) ? "bg-[#eef0f2]" : ""}`}>
           <Image
             src={service.image}
-            alt=""
+            alt={isProductShot(service.image) ? `WatchGuard ${service.title}` : ""}
             fill
             priority
             sizes="(max-width: 816px) 100vw, 720px"
-            className="object-cover"
+            className={isProductShot(service.image) ? "object-contain p-4" : "object-cover"}
           />
         </div>
 
@@ -69,6 +69,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p key={i} className="text-muted leading-relaxed">{p}</p>
           ))}
         </div>
+
+        {"gallery" in service && service.gallery && (
+          <div className="space-y-8 mb-12">
+            {service.gallery.map((g) => (
+              <figure key={g.src}>
+                <div className={`overflow-hidden rounded-sm border border-line/10 ${isProductShot(g.src) ? "bg-[#eef0f2]" : ""}`}>
+                  <Image
+                    src={g.src}
+                    alt={g.caption}
+                    width={g.width}
+                    height={g.height}
+                    sizes="(max-width: 816px) 100vw, 720px"
+                    className="w-full h-auto"
+                  />
+                </div>
+                <figcaption className="text-sm text-muted mt-3">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
 
         <h2 className="font-display text-2xl mb-4">What this covers</h2>
         <ul className="space-y-2 list-disc pl-5 marker:text-signal mb-14">

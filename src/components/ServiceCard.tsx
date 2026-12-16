@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { isProductShot } from "@/data/services";
 
 // Photo on top, then title, then summary and a Read More link. Used by Our Services and Our Solutions.
 export default function ServiceCard({
@@ -22,13 +23,13 @@ export default function ServiceCard({
         href={href}
         className="group flex w-full flex-col overflow-hidden rounded-md border border-line/10 bg-panel transition duration-300 hover:-translate-y-1.5 hover:border-signal/60 hover:shadow-[0_18px_40px_-18px_rgba(227,30,36,0.45)]"
       >
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className={`relative aspect-[4/3] overflow-hidden ${isProductShot(image) ? "bg-[#eef0f2]" : ""}`}>
           <Image
             src={image}
             alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 270px"
-            className="object-cover transition-transform duration-500 group-hover:scale-110"
+            className={`${isProductShot(image) ? "object-contain p-3" : "object-cover"} transition-transform duration-500 group-hover:scale-110`}
           />
           <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
           <span className="absolute inset-x-0 bottom-0 h-0.5 bg-signal origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />

@@ -1,4 +1,7 @@
 // Photo sources: public/services/CREDITS.txt. Slider photos are kept separate so nothing repeats.
+// WatchGuard product shots live in /services/watchguard/; they are shown whole (not cropped) on a light panel.
+export const isProductShot = (src: string) => src.startsWith("/services/watchguard/");
+
 export const services = [
   {
     slug: "unified-communication",
@@ -19,55 +22,70 @@ export const services = [
   {
     slug: "firewall",
     title: "WatchGuard Firewall (UTM / Next-Generation)",
-    image: "/services/firewall-appliance.jpg",
+    image: "/services/watchguard/hdr_rackmount_0.webp",
     summary: "WatchGuard Firebox UTM and next-generation firewalls that protect your network against zero-day and crypto attacks.",
-    keywords: ["WatchGuard Firewall", "WatchGuard Firebox", "UTM firewall", "Next-generation firewall", "Firewall Kenya"],
+    keywords: ["WatchGuard Firewall", "WatchGuard Firebox", "UTM firewall", "Next-generation firewall", "Firewall Kenya", "Total Security Suite"],
     description: [
       "The threat landscape changes every day. The firewall you put at your network edge has to stop zero-day and crypto attacks, not just the threats it knew about when it was installed.",
-      "We partner with WatchGuard because its firewalls are built to be among the smartest, fastest and most effective network security products available, and they are easy to deploy and manage. WatchGuard gives IT teams enterprise-grade security and threat visibility, whatever the organization's budget, size or complexity.",
+      "We partner with WatchGuard because its firewalls are built to be among the smartest, fastest and most effective network security products available, and they are easy to deploy and manage. Firebox T Series tabletop appliances suit small offices and branches, M Series rackmount appliances suit growing businesses and head offices, and FireboxV and Firebox Cloud protect virtual and cloud networks. Everything is managed from WatchGuard Cloud.",
+    ],
+    gallery: [
+      { src: "/services/watchguard/hdr_tseries.webp", width: 610, height: 335, caption: "Firebox T Series tabletop appliances for small offices and branches." },
     ],
     details: [
-      "Supply, configuration and deployment of WatchGuard UTM / Next-Generation Firewalls.",
-      "Protection against zero-day threats, ransomware and crypto attacks.",
-      "Threat visibility tools that put your IT team back in charge of the network.",
-      "Ongoing support as your network grows.",
+      "Supply, configuration and deployment of Firebox T Series, M Series, FireboxV and Firebox Cloud.",
+      "Every suite includes stateful firewall, VPN, SD-WAN and Access Portal.",
+      "Basic Security adds Intrusion Prevention (IPS), Application Control, WebBlocker and spamBlocker.",
+      "Prime Security adds APT Blocker against ransomware and zero-day malware, and DNSWatch DNS filtering.",
+      "Total Security, WatchGuard's most complete suite, adds IntelligentAV, ThreatSync XDR, EDR Core and Network Management.",
+      "Protection against zero-day threats, ransomware and crypto attacks, with Shadow AI visibility into generative AI use.",
+      "Centralized management and reporting in WatchGuard Cloud, with ongoing support as your network grows.",
     ],
   },
   {
     slug: "multi-factor-authentication",
-    title: "Identity Security & Multi-Factor Authentication",
-    image: "/services/mfa.jpg",
-    summary: "WatchGuard AuthPoint MFA, the single most important safeguard for your business and identity.",
+    title: "Identity Security, Zero Trust & MFA (AuthPoint)",
+    image: "/services/watchguard/hdr_identity_0.webp",
+    summary: "WatchGuard AuthPoint: MFA, passkeys, single sign-on and zero trust access policies for every sign-in.",
+    keywords: ["WatchGuard AuthPoint", "Identity Security", "Zero Trust", "ZTNA", "MFA", "Multi-Factor Authentication", "Single Sign-On"],
     description: [
-      "We deploy AuthPoint, the multi-factor authentication solution from our partner WatchGuard. AuthPoint goes beyond traditional two-factor authentication, using Mobile Device DNA to confirm that a login really comes from the user's own phone.",
-      "By requiring proof of identity beyond a password, MFA limits the business risk that comes with weak passwords, without making life harder for employees or IT staff.",
+      "Every sign-in is a potential way in: computers, VPNs, remote desktop, Microsoft 365 and cloud apps. We deploy AuthPoint, WatchGuard's cloud identity provider, to cover all of them. It verifies who is signing in with MFA and passkeys, connects users to their apps with single sign-on, and applies your access policies.",
+      "That is the first step of zero trust: know who is signing in before deciding what they can reach. With the WatchGuard Zero Trust Bundle we go further, combining AuthPoint with Endpoint Security 360 to check that the device is healthy and FireCloud Total Access (ZTNA) to give staff session-based access to private and cloud apps, without a VPN.",
+    ],
+    gallery: [
+      { src: "/services/watchguard/callout_zero_trust_solution_brief_dark.webp", width: 626, height: 442, caption: "Zero trust: verify the user, the device and the session before granting access." },
     ],
     details: [
-      "AuthPoint MFA deployment for your staff and systems.",
-      "Mobile Device DNA identification, beyond basic 2FA.",
-      "Easy to use for employees and simple to manage for IT.",
-      "Talk to us about a free trial.",
+      "AuthPoint MFA with push, QR code and one-time passcodes, plus hardware tokens.",
+      "Phishing-resistant FIDO2 passkeys, and Device DNA that ties sign-ins to the user's own phone.",
+      "Single sign-on portal, with Active Directory and Microsoft Entra ID sync.",
+      "Zero trust policies for computers, VPNs, Microsoft 365 and cloud apps.",
+      "AuthPoint Total Identity Security adds Dark Web Credential Monitoring, with alerts when your users' credentials appear in a breach.",
+      "Zero Trust Bundle: AuthPoint, Endpoint Security 360 and FireCloud Total Access (ZTNA) to replace remote-user VPNs.",
+      "Helps meet cyber insurance and compliance MFA requirements. Talk to us about a free trial.",
     ],
   },
   {
     slug: "dns-protection",
-    title: "DNS Protection (DNSWatchGO)",
-    image: "/services/software-code.jpg",
-    summary: "DNS-level protection and content filtering for staff working anywhere, without a VPN.",
+    title: "DNS Protection & Web Filtering (DNSWatch)",
+    image: "/services/watchguard/hdr_firewall_services_2x_1.webp",
+    summary: "DNS-level protection and content filtering that stops phishing and malware, in the office and for staff working anywhere.",
+    keywords: ["DNSWatch", "DNS filtering", "DNS protection", "WebBlocker", "Content filtering"],
     description: [
-      "Has your DNS been compromised? WatchGuard DNSWatchGO provides DNS-level protection and content filtering that keeps your business safe from phishing, ransomware and other attacks, even when users are outside your network and without needing a VPN.",
-      "Three-quarters of employees worldwide now work remotely at least one day a week, from home, a coffee shop or a hotel. More of your business is happening off-network, outside your traditional security tools. DNSWatchGO protects your staff wherever they are.",
+      "Has your DNS been compromised? WatchGuard DNSWatch blocks malicious DNS requests, sends users to a safe, informative page instead, and teaches good security habits, so phishing attacks fail and malware infections drop. WebBlocker adds URL and content filtering that blocks malicious and inappropriate sites, saves bandwidth and boosts productivity.",
+      "More of your business now happens off-network, from home, a coffee shop or a hotel. For staff outside the office, we extend the same DNS filtering to their laptops through WatchGuard Endpoint Security, with no VPN required.",
     ],
     details: [
       "Blocks phishing, ransomware and malicious domains at the DNS level.",
-      "Content filtering for company devices.",
-      "Protection for remote and travelling staff, with no VPN required.",
+      "Safe redirect page that explains the block and trains users as they go.",
+      "WebBlocker URL and content filtering for company networks.",
+      "DNS filtering for remote and travelling staff through the endpoint agent, with no VPN required.",
     ],
   },
   {
     slug: "endpoint-security",
     title: "Endpoint Security, Antivirus & Panda EDR",
-    image: "/services/endpoint-laptop.jpg",
+    image: "/services/watchguard/hdr_endpoint_overview.webp",
     summary: "Panda EDR and next-gen antivirus with DNS filtering, delivered by one lightweight agent and one cloud console.",
     keywords: ["Panda EDR", "EDR", "Antivirus", "Endpoint Detection and Response", "Endpoint Security", "WatchGuard EPDR"],
     description: [
@@ -75,10 +93,12 @@ export const services = [
       "You can add integrated modules for patch management, sensitive data protection, disk and USB encryption and security insights, all delivered by a single lightweight agent and managed from one cloud-based platform.",
     ],
     details: [
-      "Panda next-generation antivirus (EPP) and Panda EDR (Endpoint Detection and Response).",
-      "DNS filtering and patch management.",
-      "Sensitive data protection and encryption of disks and USB drives.",
-      "One lightweight agent, managed from a single cloud console.",
+      "Panda next-generation antivirus (EPP) and Panda EDR (Endpoint Detection and Response), with AI-powered protection that cuts alert noise.",
+      "Plans to fit your needs: Endpoint Security Basic, Prime, Elite and 360, plus Endpoint Security for Servers.",
+      "Zero-Trust Application Service that blocks ransomware, zero-day threats and unknown programs.",
+      "Modules: Patch Management, Full Encryption (disks and USB), Data Control for sensitive data, Advanced Reporting Tool and SIEMFeeder.",
+      "Managed EDR, with WatchGuard experts watching your endpoints around the clock.",
+      "One lightweight agent, managed from WatchGuard Cloud.",
     ],
   },
   {
@@ -103,7 +123,7 @@ export const services = [
   {
     slug: "sd-wan",
     title: "SD-WAN Connectivity",
-    image: "/services/sd-wan.jpg",
+    image: "/services/watchguard/hdr_netsec_7.webp",
     summary: "Connect multiple branches for less, with faster application performance, using WatchGuard SD-WAN.",
     description: [
       "Do you have several remote branches and want to cut costs while improving application performance? Software-Defined WAN (SD-WAN) is a software-based routing solution that automatically sends network traffic across multiple WAN connections, based on policies you set.",
@@ -114,6 +134,8 @@ export const services = [
       "Cuts costs by reducing reliance on your most expensive connections.",
       "Fast, direct access to cloud applications for staff.",
       "Consistent security across all branches through WatchGuard Firebox.",
+      "SD-WAN comes with every Firebox security suite, so there is no separate licence to buy.",
+      "Branch links and performance monitored centrally from WatchGuard Cloud.",
     ],
   },
   {
@@ -152,17 +174,25 @@ export const services = [
   },
   {
     slug: "managed-services",
-    title: "Managed ICT & Security Services (MSP)",
-    image: "/services/managed-services.jpg",
-    summary: "Outsource your ICT and security to us and concentrate on growing your business.",
+    title: "Managed Security: MDR & XDR",
+    image: "/services/watchguard/hdr-watchguard-mdr.webp",
+    summary: "24/7 WatchGuard MDR and ThreatSync XDR, plus managed ICT support, so you can focus on growing your business.",
+    keywords: ["Managed Security Services", "MDR", "Managed Detection and Response", "XDR", "ThreatSync XDR", "SOC", "Managed ICT Services"],
     description: [
-      "Overwhelmed by ICT, or short of skilled technical staff? Outsource your ICT services to us. We provide a full suite of managed ICT support and managed security.",
-      "You concentrate on growing your business while we handle your ICT.",
+      "Threats don't wait for business hours, and skilled security staff are hard to find. Your security tools generate valuable data, but who is watching it at 2 a.m. when an alert fires? With WatchGuard MDR (Managed Detection and Response), a global 24/7 SOC investigates alerts, confirms real threats and responds within minutes, using automation and human expertise.",
+      "ThreatSync XDR (Extended Detection and Response) correlates activity across endpoints, identity, cloud and network into prioritized incidents in one console, then responds automatically: isolating devices, blocking connections and blocking users. We add managed ICT support on top, so you concentrate on your business while we handle your ICT and security.",
+    ],
+    gallery: [
+      { src: "/services/watchguard/header_img_ai_xdr.webp", width: 1440, height: 475, caption: "ThreatSync XDR: correlated, prioritized incidents and automated response from one console." },
     ],
     details: [
-      "Full suite of managed ICT support.",
-      "Full suite managed security.",
-      "Network intelligence and monitoring.",
+      "24/7 monitoring and response by a global SOC, with proactive threat hunting and rapid containment.",
+      "Covers AuthPoint, Endpoint Security, Firebox, FireCloud and NDR, and works with third-party tools such as Microsoft Defender, CrowdStrike and Okta.",
+      "WatchGuard reports a 6-minute mean time to first response on critical alerts and fewer than one false positive a month.",
+      "ThreatSync XDR: threat scoring and prioritization, contextual threat intelligence and automated remediation.",
+      "Vulnerability management with centralized scanning and no extra infrastructure.",
+      "Monthly security reports covering endpoint, network, identity, cloud and vulnerabilities, useful for compliance and cyber insurance.",
+      "Managed ICT support, network monitoring and onboarding in hours.",
     ],
   },
   {
@@ -183,16 +213,18 @@ export const services = [
   {
     slug: "wifi",
     title: "Secure Wi-Fi Access Points",
-    image: "/services/wifi-access-point.jpg",
-    summary: "Robust, wide-range WatchGuard and Indigo access points with built-in wireless intrusion prevention.",
+    image: "/services/watchguard/hdr_accesspoints_0.webp",
+    summary: "Fast, secure WatchGuard Wi-Fi 6 and Indigo access points with WPA3 encryption and built-in wireless intrusion prevention.",
     description: [
-      "We partner with Indigo Networks and WatchGuard to deploy top-rated Wi-Fi access points for clients around the region.",
-      "WatchGuard access points are robust and broadcast over a wide range. WatchGuard was the first to patent embedding WIPS (Wireless Intrusion Prevention Service) in the access point itself, so Wi-Fi security for your users is built in.",
+      "We partner with Indigo Networks and WatchGuard to deploy top-rated Wi-Fi access points for clients around the region, for offices, remote workers, IoT, hospitality, education and rugged outdoor sites.",
+      "WatchGuard Wi-Fi 6 access points deliver fast speeds and secure WPA3 encryption, and are managed from WatchGuard Cloud. WatchGuard was the first to patent embedding WIPS (Wireless Intrusion Prevention Service) in the access point itself, so Wi-Fi security for your users is built in.",
     ],
     details: [
       "Supply and deployment of WatchGuard and Indigo Networks access points.",
-      "Wide coverage from robust hardware.",
-      "Built-in Wireless Intrusion Prevention (WIPS).",
+      "Indoor Wi-Fi 6 models (AP130, AP230W, AP330, AP340) and outdoor / rugged models (AP332CR, AP430CR, AP432).",
+      "Firebox appliances with built-in Wi-Fi (T45-CW, T115-W, T125-W, T145-W) for small offices.",
+      "WPA3 encryption and built-in Wireless Intrusion Prevention (WIPS).",
+      "Central management and visibility in WatchGuard Cloud.",
     ],
   },
   {

@@ -17,3 +17,16 @@ training.jpg              https://www.pexels.com/photo/17471201/
 wifi-access-point.jpg     https://www.pexels.com/photo/29711663/
 
 data-protection.jpg       Supplied by Mtandao Associates (GDPR / DPA word cloud).
+
+WatchGuard product images (public/services/watchguard/), from watchguard.com product pages,
+downloaded 16 December 2026, used as a WatchGuard partner to present WatchGuard products.
+hdr_identity_0.webp                          https://www.watchguard.com/wgrd-products/identity-security (AuthPoint)
+callout_zero_trust_solution_brief_dark.webp  https://www.watchguard.com/wgrd-products/identity-security (Zero Trust)
+hdr-watchguard-mdr.webp                      https://www.watchguard.com/wgrd-products/managed-services/mdr
+header_img_ai_xdr.webp                       https://www.watchguard.com/wgrd-products/ai-powered-xdr (ThreatSync XDR)
+hdr_rackmount_0.webp                         https://www.watchguard.com/wgrd-products/rack-mount
+hdr_tseries.webp                             https://www.watchguard.com/wgrd-products/tabletop
+hdr_netsec_7.webp                            https://www.watchguard.com/wgrd-products/network-security
+hdr_endpoint_overview.webp                   https://www.watchguard.com/wgrd-products/endpoint-security
+hdr_accesspoints_0.webp                      https://www.watchguard.com/wgrd-products/access-points
+hdr_firewall_services_2x_1.webp              https://www.watchguard.com/wgrd-products/security-services
