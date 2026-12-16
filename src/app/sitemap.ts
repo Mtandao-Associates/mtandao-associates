@@ -4,8 +4,8 @@ import { SITE_URL } from "@/lib/site";
 
 // Bump these when page content changes. A fixed date (rather than the build time)
 // lets search engines trust lastmod to mean the page really changed.
-const CONTENT_UPDATED = new Date("2026-11-24");
-const TERMS_UPDATED = new Date("2026-10-23");
+const CONTENT_UPDATED = new Date("2026-12-16");
+const TERMS_UPDATED = new Date("2026-12-16");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

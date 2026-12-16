@@ -3,44 +3,49 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Bug, FolderCheck, Network, Users } from "lucide-react";
 
-// Figures copied from the blueprint site. Replace them with Mtandao's own numbers before going live.
+// Mtandao's own track record (confirmed December 2026).
 const stats = [
-  { icon: Users, value: 1000, label: "Users Protected" },
-  { icon: Bug, value: 10000, label: "Threats Neutralised" },
-  { icon: FolderCheck, value: 100, label: "Projects Handled" },
-  { icon: Network, value: 1000, label: "Networks Secured" },
+  { icon: Users, value: 50, label: "Users Protected" },
+  { icon: Bug, value: 100000, label: "Threats Neutralised" },
+  { icon: FolderCheck, value: 40, label: "Projects Handled" },
+  { icon: Network, value: 75, label: "Networks Secured" },
 ];
 
 const DURATION = 1800;
 
 export default function Stats() {
   const ref = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
+  // Start at the final figures so the server-rendered HTML (what search engines, link
+  // previews and visitors without JavaScript see) shows the real numbers, never "0+".
+  const [progress, setProgress] = useState(1);
 
   // Count up from zero the first time the section scrolls into view.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let frame = 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Only animate when the section is still below the fold, so nobody sees a row of zeros.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    // Timers rather than requestAnimationFrame: animation frames stall in background tabs,
+    // preview renderers and some crawlers, which used to leave the counters stuck at "0+".
+    // The reset to zero happens only once the observer fires (just before the section
+    // scrolls into view), so if it never fires the real figures stay on screen.
+    let timer = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setProgress(1);
-        return;
-      }
-      const start = performance.now();
-      const tick = (now: number) => {
-        const t = Math.min((now - start) / DURATION, 1);
+      setProgress(0);
+      const start = Date.now();
+      timer = window.setInterval(() => {
+        const t = Math.min((Date.now() - start) / DURATION, 1);
         setProgress(1 - Math.pow(1 - t, 3));
-        if (t < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
+        if (t >= 1) window.clearInterval(timer);
+      }, 30);
+    }, { rootMargin: "0px 0px 80px 0px" });
     observer.observe(el);
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      window.clearInterval(timer);
     };
   }, []);
 

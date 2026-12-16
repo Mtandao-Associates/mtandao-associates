@@ -10,6 +10,7 @@ const links = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/#about" },
   { label: "Services", href: "/#services" },
+  { label: "Products", href: "/#products" },
   { label: "Solutions", href: "/#solutions" },
   { label: "How We Work", href: "/#how-we-work" },
   { label: "Training", href: "/training" },
@@ -27,9 +28,9 @@ export default function Header() {
       <div className="bg-bar text-white text-sm border-b border-white/10">
         <div className="max-w-6xl mx-auto px-6 h-11 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6 min-w-0">
-            <a href="mailto:info@mtandaoassociates.com" className="flex items-center gap-2 hover:text-signal transition truncate">
+            <a href="mailto:mtandaoassociates@gmail.com" className="flex items-center gap-2 hover:text-signal transition truncate">
               <Mail className="w-4 h-4 text-signal shrink-0" aria-hidden="true" />
-              <span className="truncate">info@mtandaoassociates.com</span>
+              <span className="truncate">mtandaoassociates@gmail.com</span>
             </a>
             <span className="hidden sm:block h-5 w-px bg-white/25" aria-hidden="true" />
             <a href="tel:+254727589335" className="hidden sm:flex items-center gap-2 hover:text-signal transition">

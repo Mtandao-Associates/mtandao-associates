@@ -18,14 +18,14 @@ export const organization = {
   image: abs("/logo.png"),
   description:
     "ICT security and systems consultancy in Kenya: WatchGuard firewalls, Panda EDR and antivirus, systems audits, data protection, GRC compliance and cyber-awareness training.",
-  email: "info@mtandaoassociates.com",
+  email: "mtandaoassociates@gmail.com",
   telephone: "+254727589335",
   contactPoint: [
     {
       "@type": "ContactPoint",
       contactType: "customer service",
       telephone: "+254727589335",
-      email: "info@mtandaoassociates.com",
+      email: "mtandaoassociates@gmail.com",
       areaServed: "KE",
       availableLanguage: ["en", "sw"],
     },

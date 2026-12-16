@@ -45,7 +45,7 @@ export default function Contact() {
           </p>
           <div className="text-sm space-y-2 text-white/80">
             <p>
-              <a href="mailto:info@mtandaoassociates.com" className="hover:text-signal">info@mtandaoassociates.com</a>
+              <a href="mailto:mtandaoassociates@gmail.com" className="hover:text-signal">mtandaoassociates@gmail.com</a>
             </p>
             <p>
               Tel: <a href="tel:+254727589335" className="hover:text-signal">0727 589 335</a>

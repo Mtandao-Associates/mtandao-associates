@@ -5,6 +5,7 @@ const links = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/#about" },
   { label: "Services", href: "/#services" },
+  { label: "Products", href: "/#products" },
   { label: "Solutions", href: "/#solutions" },
   { label: "How We Work", href: "/#how-we-work" },
   { label: "Training", href: "/training" },
@@ -43,8 +44,8 @@ export default function Footer() {
             </p>
             <p>
               Email:{" "}
-              <a href="mailto:info@mtandaoassociates.com" className="hover:text-signal">
-                info@mtandaoassociates.com
+              <a href="mailto:mtandaoassociates@gmail.com" className="hover:text-signal">
+                mtandaoassociates@gmail.com
               </a>
             </p>
           </div>

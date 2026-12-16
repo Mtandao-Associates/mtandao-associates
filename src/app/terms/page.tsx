@@ -13,7 +13,7 @@ const sections = [
   {
     title: "1. Who we are",
     body: [
-      "This website is run by Mtandao Associates (\"we\", \"us\", \"our\"), an ICT security and systems consultancy based in Kenya. You can reach us at info@mtandaoassociates.com, on 0727 589 335, or on 0742 885 437.",
+      "This website is run by Mtandao Associates (\"we\", \"us\", \"our\"), an ICT security and systems consultancy based in Kenya. You can reach us at mtandaoassociates@gmail.com, on 0727 589 335, or on 0742 885 437.",
       "By using this website you agree to these terms. If you do not agree, please do not use the site.",
     ],
   },
@@ -36,14 +36,14 @@ const sections = [
     body: [
       "When you use the contact form we collect your name, email address, phone number (if you give it) and your message. We use this only to reply to your enquiry and to follow up on any work you ask about.",
       "We handle personal data in line with the Data Protection Act, 2019 of Kenya. We do not sell your details or share them with third parties for marketing. Our email provider processes form submissions on our behalf so that they reach our inbox.",
-      "You can ask us to see, correct or delete the information we hold about you by emailing info@mtandaoassociates.com.",
+      "You can ask us to see, correct or delete the information we hold about you by emailing mtandaoassociates@gmail.com.",
     ],
   },
   {
     title: "5. Acceptable use",
     body: [
       "You must not use this website to send spam, upload malicious code, attempt to gain unauthorised access to our systems, or interfere with the site working normally.",
-      "If you believe you have found a security issue on this website, please tell us at info@mtandaoassociates.com rather than testing it further.",
+      "If you believe you have found a security issue on this website, please tell us at mtandaoassociates@gmail.com rather than testing it further.",
     ],
   },
   {
@@ -98,7 +98,7 @@ export default function TermsPage() {
 
       <article className="max-w-3xl mx-auto px-6 pt-16 pb-24">
         <h1 className="font-display text-4xl mb-3">Terms and Conditions</h1>
-        <p className="text-muted text-sm mb-12">Last updated: 23 October 2026</p>
+        <p className="text-muted text-sm mb-12">Last updated: 16 December 2026</p>
 
         <div className="space-y-10">
           {sections.map((s) => (

@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import ImageSlider from "@/components/ImageSlider";
 import About from "@/components/About";
 import Services from "@/components/Services";
+import CoreProducts from "@/components/CoreProducts";
 import Solutions from "@/components/Solutions";
 import Process from "@/components/Process";
 import Stats from "@/components/Stats";
@@ -36,6 +37,7 @@ export default function Home() {
       <ImageSlider />
       <About />
       <Services />
+      <CoreProducts />
       <Solutions />
       <Process />
       <Stats />
